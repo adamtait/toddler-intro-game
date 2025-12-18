@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Game Instructions</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#f9f506",
+                "primary-dark": "#d9d505",
+                "background-light": "#f8f8f5",
+                "background-dark": "#23220f",
+                "text-light": "#1c1c0d",
+                "text-dark": "#fcfcf8",
+                },
+                fontFamily: {
+                "display": ["Spline Sans", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles for consistent icon sizing */
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 600,
+            'GRAD' 0,
+            'opsz' 40
+        }
+        .icon-filled {
+            font-variation-settings:
+            'FILL' 1,
+            'wght' 600,
+            'GRAD' 0,
+            'opsz' 40
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark transition-colors duration-200">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-hidden max-w-md mx-auto shadow-2xl">
+<!-- Header: Close Button and Title -->
+<header class="flex items-center p-6 justify-between z-20">
+<button aria-label="Close instructions" class="flex items-center justify-center size-12 rounded-full bg-white/50 dark:bg-black/20 hover:bg-white dark:hover:bg-black/40 transition-colors">
+<span class="material-symbols-outlined text-text-light dark:text-text-dark text-3xl">close</span>
+</button>
+<h2 class="text-xl font-bold tracking-tight text-text-light dark:text-text-dark opacity-80">How to Play</h2>
+<div class="size-12"></div> <!-- Spacer for balance -->
+</header>
+<!-- Progress Indicators -->
+<div class="flex w-full flex-row items-center justify-center gap-4 py-2">
+<div class="h-4 w-4 rounded-full bg-primary shadow-sm scale-110 transition-all"></div>
+<div class="h-4 w-4 rounded-full bg-gray-200 dark:bg-gray-700"></div>
+<div class="h-4 w-4 rounded-full bg-gray-200 dark:bg-gray-700"></div>
+<div class="h-4 w-4 rounded-full bg-gray-200 dark:bg-gray-700"></div>
+</div>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col items-center justify-start pt-6 pb-2 px-6 w-full gap-6">
+<!-- Central Visual Area -->
+<!-- Large rounded corners for toddler friendliness -->
+<div class="w-full aspect-[4/5] relative rounded-xl overflow-hidden shadow-lg bg-white dark:bg-white/5 ring-4 ring-white dark:ring-white/10">
+<div class="absolute inset-0 w-full h-full bg-center bg-no-repeat bg-cover" data-alt="A brightly colored cartoon hand reaching out to pick a playing card from a deck" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCvS2RB3QxWx_t3TRaeaHWZ-0BsMxnUSFeARsurSvQ9zN0aleYUrl06QRggbjIs_InyfvGozQ3OLSTNYJoygMmlc7RcqcRhBLsUXbZXOwS9KF3phHHxAIFO_kwh5oG19t2kDNX-BllpFZD3xZKm7YuccfdUeXcZR-t9QdFIvByHQaA9UxvBoVycds168w2_XutHXRmKqAujm5R0wcHiA7tyuRtVD2uBJUquBDhBbRvOim4BcXWqLxauNZihNOuju8V9zUJS3ov4YxNP");'>
+</div>
+<!-- Floating Audio Trigger on Image for context -->
+<button aria-label="Play audio instruction" class="absolute bottom-4 right-4 bg-white dark:bg-gray-800 text-primary p-4 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform flex items-center justify-center group">
+<span class="material-symbols-outlined icon-filled text-3xl group-hover:animate-pulse">volume_up</span>
+</button>
+</div>
+<!-- Instruction Text -->
+<div class="flex flex-col items-center text-center gap-2">
+<h1 class="text-4xl font-extrabold leading-tight tracking-tight text-text-light dark:text-text-dark">
+                    Draw a card
+                </h1>
+<p class="text-lg text-gray-500 dark:text-gray-400 font-medium">Step 1 of 4</p>
+</div>
+</main>
+<!-- Navigation Controls Footer -->
+<footer class="w-full p-6 pb-10 flex items-center justify-between mt-auto">
+<!-- Back Button (Subtle) -->
+<button aria-label="Go back" class="flex items-center justify-center size-16 rounded-full bg-gray-200 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+<span class="material-symbols-outlined text-4xl">arrow_back</span>
+</button>
+<!-- Next Button (Prominent) -->
+<!-- Using primary color for high visibility -->
+<button aria-label="Next step" class="flex items-center justify-between px-2 pl-8 h-20 rounded-full bg-primary hover:bg-primary-dark text-text-light shadow-xl hover:shadow-2xl hover:-translate-y-1 active:translate-y-0 transition-all gap-4 group w-auto min-w-[160px]">
+<span class="text-2xl font-bold uppercase tracking-wider">Next</span>
+<div class="bg-white/30 rounded-full p-3 size-14 flex items-center justify-center group-hover:bg-white/50 transition-colors">
+<span class="material-symbols-outlined text-4xl icon-filled">arrow_forward</span>
+</div>
+</button>
+</footer>
+</div>
+</body></html>

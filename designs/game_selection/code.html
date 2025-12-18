@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Game Selection</title>
+<!-- Fonts and Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#f9f506",
+                "background-light": "#f8f8f5",
+                "background-dark": "#23220f",
+                "neutral-dark": "#1c1c0d",
+                },
+                fontFamily: {
+                "display": ["Spline Sans", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-neutral-dark dark:text-background-light font-display antialiased transition-colors duration-200">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-white dark:bg-black/20">
+<!-- Top Bar / Header -->
+<header class="sticky top-0 z-20 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md px-6 py-4 flex items-center justify-between border-b border-black/5 dark:border-white/5">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-12 rounded-full bg-primary text-neutral-dark shadow-sm animate-pulse">
+<span class="material-symbols-outlined" style="font-size: 32px;">wb_sunny</span>
+</div>
+<h1 class="text-2xl font-bold tracking-tight text-neutral-dark dark:text-white">Let's Play!</h1>
+</div>
+<!-- Parent Gate / Settings -->
+<button aria-label="Parent Settings" class="size-12 flex items-center justify-center rounded-full bg-white dark:bg-white/10 text-neutral-dark dark:text-white border-2 border-transparent hover:border-primary/50 active:scale-95 transition-all">
+<span class="material-symbols-outlined filled" style="font-variation-settings: 'FILL' 1;">lock</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 px-5 py-6 flex flex-col">
+<!-- Intro Text (Hidden for minimalism, but accessible) -->
+<p class="sr-only">Choose a game to play</p>
+<!-- Game Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pb-24">
+<!-- Card 1: Pairs -->
+<button class="group relative flex flex-col items-center gap-4 bg-white dark:bg-white/5 p-4 rounded-xl shadow-sm hover:shadow-md border-2 border-transparent hover:border-primary active:scale-[0.98] transition-all duration-300">
+<div class="w-full aspect-square rounded-lg overflow-hidden bg-[#FF8A80]/20 dark:bg-[#FF8A80]/10 flex items-center justify-center relative">
+<!-- Decorative background circle -->
+<div class="absolute inset-0 bg-gradient-to-br from-[#FF8A80] to-[#FF5252] opacity-20 group-hover:opacity-30 transition-opacity"></div>
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Two colorful playing cards face up showing matching cartoon animals" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAV2tAQG0g6gtb6X2li5647i7W_fTKJc1KyOowABElVtJnmSaAs6YLugfSBi4hScsxFeGZ2OnapFzFVFywmFVWEmOeILFpeNcGWy_H9c4h-6G_HPT_FoQUYJncqJwZBL-E61R0bLC0sK-q8tw6EKCmq_Zev9Yo5VmRqQbiOjMm96pYnxVdCyS6lEC0W7AoX2_FZX3fR-3oFd-d83cRIUwdAmQLvBowT9uNfW0_NoIeMXcqtKrjITfHjm1T1c4XcLehDaWEcF6D1yhJH");'>
+</div>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-3xl font-bold text-neutral-dark dark:text-white">Pairs</span>
+<span class="material-symbols-outlined text-[#FF5252] mt-1" style="font-size: 32px; font-variation-settings: 'FILL' 1;">style</span>
+</div>
+</button>
+<!-- Card 2: Colors -->
+<button class="group relative flex flex-col items-center gap-4 bg-white dark:bg-white/5 p-4 rounded-xl shadow-sm hover:shadow-md border-2 border-transparent hover:border-primary active:scale-[0.98] transition-all duration-300">
+<div class="w-full aspect-square rounded-lg overflow-hidden bg-[#80D8FF]/20 dark:bg-[#80D8FF]/10 flex items-center justify-center relative">
+<div class="absolute inset-0 bg-gradient-to-br from-[#80D8FF] to-[#40C4FF] opacity-20 group-hover:opacity-30 transition-opacity"></div>
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Brightly colored abstract paint splashes in rainbow colors" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDs2jyMlVP3wbx3Jgc-G-Grv1wZjfMxbafOE3bAdio-_4_pGDuEnXUd_yLnFiNx97lCz4i3Tk0Opt9fVKz4f1k_lZmMAHZ084VpWzcLfMfGOU1qxketXDDGSRTKSvUDN05qJbzGRm-fcaMClQfJy9Wjp_y_7N5Ttjf-wmTaNuINFyPL95NiCGLFOu2BqYd4xMKYkRsafaln7RcX7HO9uVSSlqSf_zDJTnLKDCSbZAuqJesmulbycArzKcvu-krMflPDblzvV8M13tek");'>
+</div>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-3xl font-bold text-neutral-dark dark:text-white">Colors</span>
+<span class="material-symbols-outlined text-[#00B0FF] mt-1" style="font-size: 32px; font-variation-settings: 'FILL' 1;">palette</span>
+</div>
+</button>
+<!-- Card 3: Shapes -->
+<button class="group relative flex flex-col items-center gap-4 bg-white dark:bg-white/5 p-4 rounded-xl shadow-sm hover:shadow-md border-2 border-transparent hover:border-primary active:scale-[0.98] transition-all duration-300">
+<div class="w-full aspect-square rounded-lg overflow-hidden bg-[#CCFF90]/20 dark:bg-[#CCFF90]/10 flex items-center justify-center relative">
+<div class="absolute inset-0 bg-gradient-to-br from-[#CCFF90] to-[#76FF03] opacity-20 group-hover:opacity-30 transition-opacity"></div>
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Wooden toy blocks in triangle square and circle shapes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAzu7rqhwOLDpRDMnadcxM_LEFaAyu_GnKG820leK3ZdtFL-1I6UpwupnZ3-tD8Grilyx3YJxMWKu21anPiVP6sa66OQJZQIiyBHIWdGnSTbavqznuC5sxNJ2yOku4hjuLDccfWzp0ENJz6Cn2gueK_tr2visS9uMMtoopnU8G9aYAGUws9FTkTt4WyJYIZFcw0Hp71O-1fixS2ZOormKBELGZfMwn7jjO1ISSqe34xbAo4XZ4ytFDKf5G9rnWR9x0307P-_xoPB5pv");'>
+</div>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-3xl font-bold text-neutral-dark dark:text-white">Shapes</span>
+<span class="material-symbols-outlined text-[#76FF03] mt-1" style="font-size: 32px; font-variation-settings: 'FILL' 1;">category</span>
+</div>
+</button>
+<!-- Card 4: Sounds -->
+<button class="group relative flex flex-col items-center gap-4 bg-white dark:bg-white/5 p-4 rounded-xl shadow-sm hover:shadow-md border-2 border-transparent hover:border-primary active:scale-[0.98] transition-all duration-300">
+<div class="w-full aspect-square rounded-lg overflow-hidden bg-[#EA80FC]/20 dark:bg-[#EA80FC]/10 flex items-center justify-center relative">
+<div class="absolute inset-0 bg-gradient-to-br from-[#EA80FC] to-[#AA00FF] opacity-20 group-hover:opacity-30 transition-opacity"></div>
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Colorful xylophone toy for kids music" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDKtJ0Tmli26zQrZ4lOlUdQr4bwfiWHNaaPR_oOUWaOL_OKf0Dkhv-ovy41RDNKr2xA3xN5eJrjr6KEBUAAi45iXragHvFJzlhuYWv6hrz9ctMEgAq0Z9ItJ_Njc32h7YUZ9I8M21qqo45hkqyCcM2x2M76D9QYCEVxmHX1vQJSAbk4vjGr02y76GXrhFtSFRufBZpGxBSb64C-FDWNt7kozy5VxX6bYIhN1no193hqBYUtxy-kcSHE-nMbtfoA8nenOYCMvRlyGKoq");'>
+</div>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-3xl font-bold text-neutral-dark dark:text-white">Sounds</span>
+<span class="material-symbols-outlined text-[#AA00FF] mt-1" style="font-size: 32px; font-variation-settings: 'FILL' 1;">music_note</span>
+</div>
+</button>
+</div>
+</main>
+<!-- Floating Action Button (Sound Toggle) -->
+<div class="fixed bottom-6 right-6 z-30">
+<button class="flex items-center justify-center size-16 rounded-full bg-primary text-neutral-dark shadow-xl hover:scale-105 active:scale-95 transition-transform duration-200 border-4 border-white dark:border-background-dark">
+<span class="material-symbols-outlined" style="font-size: 32px;">volume_up</span>
+</button>
+</div>
+<!-- Meta Text Footer -->
+<footer class="pb-6 pt-2 text-center">
+<p class="text-neutral-dark/40 dark:text-white/30 text-xs font-medium">v1.0.2 • For Ages 3+</p>
+</footer>
+</div>
+</body></html>

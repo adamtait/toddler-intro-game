@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reward Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f9f506",
+              "background-light": "#f8f8f5",
+              "background-dark": "#23220f",
+              "text-main": "#1c1c0d",
+            },
+            fontFamily: {
+              "display": ["Spline Sans", "sans-serif"],
+              "body": ["Noto Sans", "sans-serif"],
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            keyframes: {
+                wiggle: {
+                    '0%, 100%': { transform: 'rotate(-3deg)' },
+                    '50%': { transform: 'rotate(3deg)' },
+                },
+                pop: {
+                    '0%': { transform: 'scale(0.8)' },
+                    '50%': { transform: 'scale(1.05)' },
+                    '100%': { transform: 'scale(1)' },
+                }
+            },
+            animation: {
+                wiggle: 'wiggle 2s ease-in-out infinite',
+                pop: 'pop 0.5s ease-out forwards',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 1,
+          'wght' 700,
+          'GRAD' 0,
+          'opsz' 40
+        }
+        /* Fun background pattern */
+        .fun-pattern {
+            background-image: radial-gradient(#f9f506 25%, transparent 25%), radial-gradient(#f9f506 25%, transparent 25%);
+            background-position: 0 0, 15px 15px;
+            background-size: 30px 30px;
+            opacity: 0.15;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-white transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-hidden group/design-root select-none">
+<!-- Background Pattern -->
+<div class="absolute inset-0 fun-pattern pointer-events-none z-0"></div>
+<!-- Top Bar: Navigation -->
+<div class="relative z-10 flex items-center p-4 pt-6 justify-between">
+<button class="flex size-14 shrink-0 items-center justify-center rounded-full bg-white dark:bg-[#3a392a] shadow-sm active:scale-95 transition-transform text-text-main dark:text-white border-2 border-transparent hover:border-gray-100">
+<span class="material-symbols-outlined text-3xl">home</span>
+</button>
+<!-- Simple Progress Indicator -->
+<div class="px-4 py-2 bg-white dark:bg-[#3a392a] rounded-full shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl">star</span>
+<span class="font-bold text-lg">12</span>
+</div>
+</div>
+<!-- Main Content Centered -->
+<div class="relative z-10 flex flex-1 flex-col items-center justify-center px-4 -mt-4">
+<!-- Decorative Confetti (CSS positioned) -->
+<div class="absolute top-[15%] left-10 text-blue-400 rotate-12 text-5xl animate-bounce" style="animation-duration: 2.2s;">★</div>
+<div class="absolute top-[20%] right-8 text-pink-400 -rotate-12 text-4xl animate-bounce" style="animation-duration: 3s;">✦</div>
+<div class="absolute bottom-[40%] left-6 text-green-400 rotate-45 text-6xl animate-bounce" style="animation-duration: 2.5s;">●</div>
+<div class="absolute top-[40%] right-4 text-primary text-opacity-80 rotate-12 text-5xl animate-bounce" style="animation-duration: 4s;">★</div>
+<!-- Headlines -->
+<h1 class="text-text-main dark:text-white tracking-tight text-[42px] font-black leading-tight text-center drop-shadow-sm animate-pop">
+                Great Job!
+            </h1>
+<p class="text-text-main/80 dark:text-white/80 text-xl font-bold leading-normal pt-2 text-center">
+                You collected a new sticker!
+            </p>
+<!-- Central Sticker Showcase -->
+<div class="py-8 flex items-center justify-center relative w-full my-4">
+<!-- Glowing Background Burst -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-72 h-72 bg-primary/30 rounded-full blur-3xl animate-pulse"></div>
+<div class="w-56 h-56 bg-primary rounded-full blur-xl opacity-80"></div>
+</div>
+<!-- Sticker Card -->
+<div class="relative w-64 h-64 bg-white dark:bg-[#3a392a] p-3 rounded-xl shadow-2xl rotate-3 animate-wiggle cursor-pointer group hover:rotate-0 transition-transform duration-300">
+<div class="w-full h-full bg-[#eefcfc] dark:bg-[#2a291f] rounded-lg overflow-hidden relative border-4 border-white dark:border-[#3a392a]">
+<img alt="A bright colorful toy star" class="w-full h-full object-cover" data-alt="A bright colorful toy star sticker" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB_ei_eMnWVm344XDTUn0GoAPOt_txJbcZSc5JOf9ScOYt2T5gaJt8uy0gGn6hDyuHZty2pajeFPQvH-K-rVIO9O_IhxKTMJRNLLlPQqkzSCrr3Vs6s1Eh8Z3Mn4JUIN3OokSBaZKE2IzTgdhtYLwPaCdNhHTurzSebKBsgTgqeGG8OeefknfzPchcWLa6cx23wRcGzlSvIfMIEg3J7SwjvDgCL-OA180u9ySLgsoMTkBBye4YmVSZRWTlh-TrVvsyjcHPt2fGYEL7"/>
+</div>
+<!-- 'New' Badge on Sticker -->
+<div class="absolute -top-3 -right-3 w-14 h-14 bg-red-400 rounded-full flex items-center justify-center shadow-lg border-4 border-white dark:border-[#3a392a] rotate-12">
+<span class="text-white font-black text-sm uppercase">New</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="w-full max-w-xs flex flex-col gap-4 mt-2">
+<!-- Primary Action: Collect -->
+<button class="group relative flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-full h-20 px-6 bg-primary hover:bg-[#ebe805] text-text-main shadow-[0_6px_0_0_#d1cd04] active:shadow-[0_2px_0_0_#d1cd04] active:translate-y-[4px] transition-all duration-150">
+<span class="text-2xl font-black tracking-wide uppercase group-hover:scale-105 transition-transform">Collect!</span>
+<span class="material-symbols-outlined ml-3 text-3xl group-hover:rotate-12 transition-transform">auto_awesome</span>
+</button>
+<!-- Secondary Action: Play Again -->
+<button class="flex w-full cursor-pointer items-center justify-center rounded-full h-14 px-5 bg-white/80 dark:bg-[#3a392a]/80 text-text-main dark:text-white border-2 border-transparent hover:bg-white dark:hover:bg-[#4a493a] transition-colors font-bold text-lg">
+<span class="mr-2">Play Again</span>
+<span class="material-symbols-outlined">replay</span>
+</button>
+</div>
+</div>
+<!-- Sticker Book / Trophy Shelf (Bottom) -->
+<div class="w-full p-4 pb-8 relative z-10 mt-auto">
+<div class="bg-white/80 dark:bg-[#3a392a]/90 backdrop-blur-md rounded-xl p-4 shadow-lg ring-1 ring-black/5 dark:ring-white/10">
+<div class="flex items-center justify-between mb-3 px-1">
+<h3 class="text-sm font-extrabold uppercase tracking-widest text-text-main/50 dark:text-white/50">My Sticker Book</h3>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-2 scrollbar-hide snap-x px-1">
+<!-- Previously Collected Item 1 -->
+<div class="shrink-0 snap-start">
+<div class="w-20 h-20 rounded-2xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center ring-4 ring-white dark:ring-[#3a392a] shadow-sm relative overflow-hidden group">
+<img class="w-14 h-14 object-contain drop-shadow-md group-hover:scale-110 transition-transform" data-alt="A cute blue rocket ship sticker" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeicR9hSp97rrq6CqXy9Urn8oiYKEXc4mNxXerxTloApQvaykLUafCGp8Ew8SIhf7Y8Zj9t1b9whyQNlTOiBf4hP_ge4LXuPdXYqVzjk5tMN8HSJHG73xc786cnczr9PbMcm2Zm5whFrb6KdaMUfB3oD1FGhB44O0pbpShVkZ7sm34GG9QLTDbs7XdVHPFy_fDTKRIeatlog-tlFcWEEgTIkASb-is5BYPwEF6bC6Z3lo8RjbuaaFgQB12ARzKV3-nvdJsKmI2gCAp"/>
+<div class="absolute bottom-1 right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-white font-bold">check</span>
+</div>
+</div>
+</div>
+<!-- Previously Collected Item 2 -->
+<div class="shrink-0 snap-start">
+<div class="w-20 h-20 rounded-2xl bg-purple-100 dark:bg-purple-900/40 flex items-center justify-center ring-4 ring-white dark:ring-[#3a392a] shadow-sm relative overflow-hidden group">
+<img class="w-14 h-14 object-contain drop-shadow-md group-hover:scale-110 transition-transform" data-alt="A purple cartoon cat sticker" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRzmjLc4dibzMs57nKByltJwIv_t0DLfHI7a5iT_dqtOeT0kNw2nSat_nwM2lyuMVNFUokxmJo114hWeVR5igaJjmu9xzVS2bHWGi4UpFuQ1u0budf-x7IZw9yVzyeYh9yf4TZnrDkyPE2dHmRtdnj8jRchRItqH10-nw8XiRp-BPcCoXPq9E5En8tgPZUFycrWrTGmZM70pteqdDddinIlctFKaThj3SDdh6IvaKqZ5AtaZNE4_AFvGpzdK0wgKGhUEbg3JP__QYa"/>
+<div class="absolute bottom-1 right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-white font-bold">check</span>
+</div>
+</div>
+</div>
+<!-- Empty Slot for Current Reward -->
+<div class="shrink-0 snap-start">
+<div class="w-20 h-20 rounded-2xl bg-primary/20 dark:bg-primary/10 flex items-center justify-center ring-4 ring-primary ring-offset-2 ring-offset-background-light dark:ring-offset-background-dark shadow-sm relative border-2 border-dashed border-primary">
+<div class="animate-pulse">
+<span class="material-symbols-outlined text-primary text-4xl">star</span>
+</div>
+</div>
+</div>
+<!-- Locked Slot -->
+<div class="shrink-0 snap-start">
+<div class="w-20 h-20 rounded-2xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center ring-4 ring-transparent border-2 border-gray-200 dark:border-gray-700 border-dashed">
+<span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-3xl">lock</span>
+</div>
+</div>
+<!-- Locked Slot -->
+<div class="shrink-0 snap-start">
+<div class="w-20 h-20 rounded-2xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center ring-4 ring-transparent border-2 border-gray-200 dark:border-gray-700 border-dashed">
+<span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-3xl">lock</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

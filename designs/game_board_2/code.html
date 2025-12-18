@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Game Board UI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f9f506",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#23220f",
+                        "board-green": "#e3eed0",
+                        "board-green-dark": "#2f3a25",
+                        "stone": "#ffffff",
+                        "stone-dark": "#454535",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(0, 0, 0, 0.05)',
+                        'stone': '0 4px 0px 0px rgba(0,0,0,0.1)',
+                        'btn': '0 6px 0px 0px rgba(200, 196, 5, 1)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom path connectors */
+        .path-connector-h {
+            position: absolute;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.6);
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+        .dark .path-connector-h {
+            background-color: rgba(69, 69, 53, 0.6);
+        }
+        .path-connector-v {
+            position: absolute;
+            width: 12px;
+            background-color: rgba(255, 255, 255, 0.6);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+        .dark .path-connector-v {
+            background-color: rgba(69, 69, 53, 0.6);
+        }
+        
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#1c1c0d] dark:text-[#e8e8e3] overflow-hidden">
+<div class="relative flex h-screen w-full flex-col max-w-md mx-auto shadow-2xl overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Top Bar: Settings & Context -->
+<header class="flex items-center justify-between px-6 pt-6 pb-2 z-20 bg-background-light dark:bg-background-dark">
+<button class="flex size-12 items-center justify-center rounded-full bg-white dark:bg-[#353528] shadow-sm text-[#9e9d47] hover:bg-gray-50 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">settings</span>
+</button>
+<div class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#353528] rounded-full shadow-sm">
+<span class="material-symbols-outlined text-yellow-500">trophy</span>
+<span class="font-bold text-lg tracking-wide">Level 1</span>
+</div>
+<button class="flex size-12 items-center justify-center rounded-full bg-white dark:bg-[#353528] shadow-sm text-[#9e9d47] hover:bg-gray-50 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">volume_up</span>
+</button>
+</header>
+<!-- Current Player Status (Turn Indicator) -->
+<div class="px-6 py-2 z-20 bg-background-light dark:bg-background-dark">
+<div class="w-full bg-white dark:bg-[#353528] rounded-3xl p-4 shadow-soft flex items-center justify-between border-2 border-primary/20">
+<div class="flex items-center gap-4">
+<div class="relative group">
+<div class="absolute -inset-1 bg-primary rounded-full blur opacity-75 animate-pulse"></div>
+<div class="relative w-16 h-16 rounded-full border-4 border-primary overflow-hidden bg-orange-100">
+<div class="w-full h-full bg-center bg-cover" data-alt="Cute cartoon bunny face avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDLAoYK9EVFoz6C1GmL7tjg4SON7NqWqIT6GMjzw8FjKKapJ8bArhRChTcucTFL5ezWmwVpgEiaGS-ML7iDMp8HOvL4S2VGyGOwlV8w2luDUnWREEzOuF4EtVO8647Pl6CFmDT5da-s7tr7YvQnOTep9zkZykDwrlwbUn2dWdlrjGHovlDd8bJ08F8Fw84vu1031utAZlIyFnwJN1UFOEaYXoTkt1ABXKsCgJDJCnQDz_vfAuBXNKoR0kUh2P0bvBxamhuF8HewVtkM");'></div>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Current Turn</span>
+<h2 class="text-3xl font-bold leading-none">Bunny</h2>
+</div>
+</div>
+<div class="opacity-50 scale-75 grayscale">
+<div class="w-14 h-14 rounded-full border-2 border-gray-200 dark:border-gray-600 overflow-hidden bg-blue-100">
+<div class="w-full h-full bg-center bg-cover" data-alt="Cute cartoon bear face avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCNLL_-bnzUiuIZLv5Ug4dXJdWamxDlUV5JvFV7sN-s5aas_WEPueuqcD7meCukfUbgPMgATJCRiAaqGTjtWNqVyl_oiHwSf4RgLGp7FXD67M_7kKmrNnKXTBV0otEKEHIKYIzHp0Zm6CZvIRijMyoIM-xoiwZm_M2Rs13b5hh5HZA2_LLGhYvofjJZvlPwG19noPTk-x5ZNKi3svrOI2k0sOsxQAu89bGyDPErMSkfOcQr1_StK7Iph-amZDK4pHZBYqN-z3FUPKyL");'></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Game Board Area -->
+<main class="flex-1 relative w-full overflow-y-auto no-scrollbar flex flex-col justify-end pb-32 pt-10">
+<!-- Decorative Elements Background -->
+<div class="absolute inset-0 z-0 bg-board-green dark:bg-board-green-dark rounded-t-[3rem] mx-2 mt-2">
+<!-- Abstract Nature Patterns -->
+<div class="absolute top-10 left-[-20px] opacity-20 text-green-700 dark:text-green-300 transform -rotate-12">
+<span class="material-symbols-outlined text-[120px]">forest</span>
+</div>
+<div class="absolute bottom-40 right-[-30px] opacity-20 text-green-700 dark:text-green-300 transform rotate-12">
+<span class="material-symbols-outlined text-[100px]">potted_plant</span>
+</div>
+<div class="absolute top-1/2 left-10 opacity-10 text-yellow-600 dark:text-yellow-200">
+<span class="material-symbols-outlined text-[60px]">wb_sunny</span>
+</div>
+</div>
+<!-- The Winding Path -->
+<div class="relative z-10 flex flex-col items-center gap-12 px-8 py-8">
+<!-- Finish Line -->
+<div class="relative mb-4">
+<div class="w-28 h-28 bg-gradient-to-b from-yellow-200 to-yellow-400 rounded-3xl rotate-45 flex items-center justify-center shadow-lg border-4 border-white dark:border-stone-dark z-10 relative">
+<div class="-rotate-45 flex flex-col items-center">
+<span class="material-symbols-outlined text-4xl text-yellow-900">flag</span>
+<span class="font-bold text-yellow-900 text-lg">WIN!</span>
+</div>
+</div>
+<!-- Connector down -->
+<div class="path-connector-v h-16 top-[100%]"></div>
+</div>
+<!-- Row 3 -->
+<div class="relative flex w-full justify-between items-center max-w-[280px]">
+<div class="path-connector-h w-full left-0"></div>
+<!-- Step 7 -->
+<div class="w-20 h-20 rounded-full bg-stone dark:bg-stone-dark shadow-stone flex items-center justify-center relative z-10 border-4 border-transparent">
+<span class="text-2xl font-bold text-gray-300 dark:text-gray-600">7</span>
+</div>
+<!-- Step 8 -->
+<div class="w-20 h-20 rounded-full bg-stone dark:bg-stone-dark shadow-stone flex items-center justify-center relative z-10 border-4 border-transparent">
+<span class="text-2xl font-bold text-gray-300 dark:text-gray-600">8</span>
+<!-- Trap/Bonus Icon -->
+<div class="absolute -top-2 -right-2 bg-red-400 text-white rounded-full p-1 shadow-sm">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+</div>
+</div>
+<!-- Step 9 -->
+<div class="w-20 h-20 rounded-full bg-stone dark:bg-stone-dark shadow-stone flex items-center justify-center relative z-10 border-4 border-transparent">
+<span class="text-2xl font-bold text-gray-300 dark:text-gray-600">9</span>
+</div>
+<!-- Connector down from 7 -->
+<div class="path-connector-v h-12 top-[100%] left-10"></div>
+</div>
+<!-- Row 2 -->
+<div class="relative flex w-full justify-between items-center max-w-[280px]">
+<div class="path-connector-h w-full left-0"></div>
+<!-- Step 6 -->
+<div class="w-20 h-20 rounded-full bg-stone dark:bg-stone-dark shadow-stone flex items-center justify-center relative z-10 border-4 border-transparent">
+<span class="text-2xl font-bold text-gray-300 dark:text-gray-600">6</span>
+</div>
+<!-- Step 5 -->
+<div class="w-20 h-20 rounded-full bg-stone dark:bg-stone-dark shadow-stone flex items-center justify-center relative z-10 border-4 border-transparent">
+<span class="text-2xl font-bold text-gray-300 dark:text-gray-600">5</span>
+</div>
+<!-- Step 4 -->
+<div class="w-20 h-20 rounded-full bg-stone dark:bg-stone-dark shadow-stone flex items-center justify-center relative z-10 border-4 border-transparent">
+<span class="text-2xl font-bold text-gray-300 dark:text-gray-600">4</span>
+<!-- Bear Player Token Positioned Here -->
+<div class="absolute inset-0 z-20">
+<div class="w-full h-full rounded-full border-4 border-white dark:border-gray-600 shadow-lg overflow-hidden transform scale-110">
+<div class="w-full h-full bg-center bg-cover" data-alt="Cute cartoon bear token" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuABBuSqDpsh6SCz4g0Fq5Jl86DSym7g8rzd5W-WJVM4dH7I8f93bbRsPaI7kKdBNezqQu7LWiGxNLNFnX1ZFB2ExUUbtmAN2Xf1aazlWZjxty6ghd1hUbhUGMyQfr5fdk-AqBBnyjURtpN46UJ_nLYEyRhPAZhRUA5ylpkW6juQYF6nkIjPVmfHu8KzThTYCuDwecaB6L4GGfyY0XR1D04wgYMmJWC3NsWRTFTnlGL-f9QeYYL8l6oS6BqeUVlR9CUkkMqbXGmlznj1");'></div>
+</div>
+</div>
+</div>
+<!-- Connector down from 4 -->
+<div class="path-connector-v h-12 top-[100%] right-10 left-auto"></div>
+</div>
+<!-- Row 1 (Start) -->
+<div class="relative flex w-full justify-between items-center max-w-[280px]">
+<div class="path-connector-h w-full left-0"></div>
+<!-- Step 3 -->
+<div class="w-20 h-20 rounded-full bg-stone dark:bg-stone-dark shadow-stone flex items-center justify-center relative z-10 border-4 border-transparent">
+<span class="text-2xl font-bold text-gray-300 dark:text-gray-600">3</span>
+</div>
+<!-- Step 2 -->
+<div class="w-20 h-20 rounded-full bg-primary shadow-[0_0_15px_rgba(249,245,6,0.6)] flex items-center justify-center relative z-10 border-4 border-white dark:border-stone-dark transform scale-105">
+<span class="text-2xl font-bold text-black/50">2</span>
+<!-- Bunny Player Token Positioned Here -->
+<div class="absolute inset-0 z-20">
+<div class="w-full h-full rounded-full border-4 border-white dark:border-gray-600 shadow-lg overflow-hidden transform scale-110">
+<div class="w-full h-full bg-center bg-cover" data-alt="Cute cartoon bunny token" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBhlzzJwyugUN8I3dbAAvK-uxj1L2EqAkTRSiGbtfmSV7Wm-vKjYxiajWjE7rxwbekF-BtGG1L9NxgrVK4UKYJ2a6NS_raxBxE4OZXOcrtYzFi4jeYWCKhqcfhhesPsPXlP4ARZdby71xALezYnKKA7bwvDkXupx-OsYz9Gh9TuBtefOKs0SYUv56dPehH4EXtXHwh_VWmYSrcRna1GHQ5hGG8EVxbjNNzjDaHG_P7S1uGLLJhgOBDmqIOS-BPtnJzVtEQN12nJmfvU");'></div>
+</div>
+</div>
+</div>
+<!-- Step 1 Start -->
+<div class="w-20 h-20 rounded-full bg-green-200 dark:bg-green-800 shadow-stone flex items-center justify-center relative z-10 border-4 border-green-300 dark:border-green-700">
+<span class="material-symbols-outlined text-3xl text-green-600 dark:text-green-400">pets</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Fixed Bottom Controls -->
+<div class="absolute bottom-0 w-full p-5 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pt-12 z-30 flex justify-center">
+<button class="group relative flex items-center justify-center h-24 w-full max-w-[320px] bg-primary rounded-full shadow-btn hover:translate-y-1 hover:shadow-none transition-all duration-150 active:scale-95">
+<!-- Decorative Shine -->
+<div class="absolute top-3 left-4 w-full h-1/2 bg-gradient-to-b from-white/40 to-transparent rounded-full pointer-events-none"></div>
+<div class="flex items-center gap-4 px-8">
+<div class="bg-white/90 p-3 rounded-2xl text-black shadow-sm transform group-hover:rotate-12 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl">casino</span>
+</div>
+<div class="flex flex-col text-left">
+<span class="text-xs font-bold text-yellow-900/60 uppercase tracking-widest mb-0.5">Tap to Play</span>
+<span class="text-3xl font-black text-[#1c1c0d] tracking-tight">ROLL DICE</span>
+</div>
+</div>
+<!-- Bouncing arrow hint -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 animate-bounce">
+<div class="bg-white dark:bg-[#353528] px-3 py-1 rounded-lg shadow-sm">
+<span class="text-xs font-bold text-primary">YOUR TURN!</span>
+</div>
+<div class="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-white dark:border-t-[#353528] mx-auto"></div>
+</div>
+</button>
+</div>
+</div>
+</body></html>
